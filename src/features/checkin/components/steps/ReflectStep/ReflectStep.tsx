@@ -8,13 +8,17 @@ export function ReflectStep({ value, onChange, onNext }: Props) {
   return (
     <div className="flex flex-col gap-6">
       <div className="rounded-2xl p-8" style={{ background: '#F9E78B' }}>
-        <h2 className="text-2xl font-bold mb-2" style={{ color: '#111111' }}>
+        <h2 className="text-2xl font-bold mb-1" style={{ color: '#111111' }}>
           How are you feeling right now?
         </h2>
         <p className="text-sm mb-4" style={{ color: '#555' }}>
           No right or wrong answer — just notice.
         </p>
+        <label htmlFor="reflection" className="sr-only">
+          How are you feeling right now?
+        </label>
         <textarea
+          id="reflection"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={4}

@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daily Check-In — Action for Happiness
 
-## Getting Started
+A full-stack daily check-in system built with Next.js, PostgreSQL, and Nodemailer. Users sign up with their name and email, receive a welcome email and an immediate check-in email containing a unique tokenised link. Clicking that link opens a guided 4-step experience (Breathe → Reflect → Gratitude → Intention) where they submit their responses, which are stored in the database.
 
-First, run the development server:
+---
+
+## Running locally
+
+Everything runs via Docker Compose — no local database or SMTP server needed.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose up
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **App:** http://localhost:3000
+- **Mailpit (email UI):** http://localhost:8025
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Database migrations run automatically on app start.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## How to test the flow
 
-To learn more about Next.js, take a look at the following resources:
+1. Go to http://localhost:3000
+2. Sign up with your name and email
+3. Open Mailpit at http://localhost:8025
+4. You'll see two emails — a welcome email and a check-in email. Open the check-in email.
+5. Click **"Start your check-in"** to open the tokenised check-in link
+6. Complete the 4-step guided experience and submit
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Running tests
 
-## Deploy on Vercel
+```bash
+# Unit + component tests (Vitest)
+npm test
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# E2E tests (Playwright) — requires the dev server to be running
+npx playwright test
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Vitest suite covers unit tests for email templates, API routes, the `useCheckIn` hook, and all UI components. Playwright E2E tests mock API responses with `page.route()` and do not require a running database.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Database | PostgreSQL via Prisma |
+| Email transport | Nodemailer |
+| Local email server | Mailpit |
+| Infrastructure | Docker Compose |
+| Styling | Tailwind CSS v4 |
+| Unit / component tests | Vitest + React Testing Library |
+| E2E tests | Playwright |
