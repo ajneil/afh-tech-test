@@ -1,0 +1,30 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  createdAt DateTime  @default(now())
+  checkIns  CheckIn[]
+}
+
+model CheckIn {
+  id          String    @id @default(cuid())
+  token       String    @unique @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  date        DateTime  @default(now())
+  completedAt DateTime?
+  breatheNote String?
+  reflection  String?
+  gratitude   String?
+  intention   String?
+  createdAt   DateTime  @default(now())
+}
