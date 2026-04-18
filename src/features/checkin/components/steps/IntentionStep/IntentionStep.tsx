@@ -9,13 +9,17 @@ export function IntentionStep({ value, onChange, onSubmit, submitting }: Props) 
   return (
     <div className="flex flex-col gap-6">
       <div className="rounded-2xl p-8" style={{ background: '#F9E78B' }}>
-        <h2 className="text-2xl font-bold mb-2" style={{ color: '#111111' }}>
+        <h2 className="text-2xl font-bold mb-1" style={{ color: '#111111' }}>
           What one thing will you do today?
         </h2>
         <p className="text-sm mb-4" style={{ color: '#555' }}>
           One small, concrete intention goes a long way.
         </p>
+        <label htmlFor="intention" className="sr-only">
+          What one thing will you do today?
+        </label>
         <textarea
+          id="intention"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={4}

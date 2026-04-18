@@ -1,5 +1,7 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/db/prisma'
+
+export const dynamic = 'force-dynamic'
 import { sendEmail } from '@/lib/email/mailer'
 import { welcomeEmail } from '@/lib/email/templates/welcome'
 import { checkInEmail } from '@/lib/email/templates/checkin'

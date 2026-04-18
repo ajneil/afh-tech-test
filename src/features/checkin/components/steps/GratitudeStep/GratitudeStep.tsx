@@ -8,13 +8,17 @@ export function GratitudeStep({ value, onChange, onNext }: Props) {
   return (
     <div className="flex flex-col gap-6">
       <div className="rounded-2xl p-8" style={{ background: '#BEE6F2' }}>
-        <h2 className="text-2xl font-bold mb-2" style={{ color: '#111111' }}>
+        <h2 className="text-2xl font-bold mb-1" style={{ color: '#111111' }}>
           What are you grateful for today?
         </h2>
         <p className="text-sm mb-4" style={{ color: '#555' }}>
           Even the smallest things count.
         </p>
+        <label htmlFor="gratitude" className="sr-only">
+          What are you grateful for today?
+        </label>
         <textarea
+          id="gratitude"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={4}
